@@ -1,0 +1,123 @@
+{
+  "name": "coin-box",
+  "displayName": "Coin Box",
+  "description": "",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.106.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "*"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "coin-box.toggleStatusBar",
+        "title": "Toggle Coin Box Status Bar"
+      },
+      {
+        "command": "coin-box.switchExchange",
+        "title": "Switch Exchange"
+      }
+    ],
+    "configuration": {
+      "title": "Coin Box",
+      "properties": {
+        "coin-box.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable Coin Box extension"
+        },
+        "coin-box.interval": {
+          "type": "number",
+          "default": 5000,
+          "description": "Data refresh interval in milliseconds"
+        },
+        "coin-box.exchange": {
+          "type": "string",
+          "default": "binance",
+          "description": "Default exchange",
+          "enum": ["binance", "okx", "huobi"]
+        },
+        "coin-box.symbols": {
+          "type": "array",
+          "default": ["BTCUSDT", "ETHUSDT"],
+          "description": "List of symbols to watch"
+        },
+        "coin-box.binance.apiUrl": {
+          "type": "string",
+          "default": "https://data-api.binance.vision",
+          "description": "Binance API URL"
+        },
+        "coin-box.okx.apiUrl": {
+          "type": "string",
+          "default": "https://www.okx.com",
+          "description": "OKX API URL"
+        },
+        "coin-box.windowSize": {
+          "type": "string",
+          "default": "1d",
+          "description": "Time window for price change calculation",
+          "enum": ["1m", "15m", "30m", "1h", "4h", "6h", "12h", "1d"]
+        },
+        "coin-box.showChangePercent": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show change percentage in status bar"
+        },
+        "coin-box.changePercentBase": {
+          "type": "string",
+          "default": "24h",
+          "description": "Base for calculating change percentage",
+          "enum": ["24h", "0h", "8h"]
+        },
+        "coin-box.showChangeColor": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show change color in status bar"
+        },
+        "coin-box.positiveChangeColor": {
+          "type": "string",
+          "default": "#ff0000",
+          "description": "Color for positive price changes"
+        },
+        "coin-box.negativeChangeColor": {
+          "type": "string",
+          "default": "#00ff00",
+          "description": "Color for negative price changes"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "pnpm run package",
+    "compile": "pnpm run check-types && pnpm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "pnpm run check-types && pnpm run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "pnpm run compile-tests && pnpm run compile && pnpm run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.106.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@typescript-eslint/eslint-plugin": "^8.39.0",
+    "@typescript-eslint/parser": "^8.39.0",
+    "eslint": "^9.32.0",
+    "esbuild": "^0.25.8",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.9.2",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
